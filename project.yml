@@ -1,57 +1,58 @@
 name: KirKingDom
 options:
-  bundleIdPrefix: com.kirkingdom
+  bundleIdPrefix: com.thich1minhf
   deploymentTarget:
     iOS: "15.0"
-  createIntermediateGroups: true
+  xcodeVersion: "16.4"
+  generateEmptyDirectories: true
 
 settings:
   base:
-    SWIFT_VERSION: "5.0"
-    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    MARKETING_VERSION: "7.1.0"
+    CURRENT_PROJECT_VERSION: "71"
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
 
 targets:
   KirKingDom:
     type: application
     platform: iOS
     sources:
-      - path: Sources/App
-    dependencies:
-      - target: BroadcastExtension
-        embed: true
+      - path: KirKingDomApp
+        excludes:
+          - "**/*.plist"
+          - "**/*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kirkingdom.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.thich1minhf.kirkingdom
         PRODUCT_NAME: KirKingDom
-        INFOPLIST_FILE: Config/App-Info.plist
-        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: KirKingDomApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KirKingDomApp/KirKingDom.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "1,2"
-        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - target: KirKingDomBroadcast
+        embed: true
+        codeSign: false
 
-  BroadcastExtension:
+  KirKingDomBroadcast:
     type: app-extension
     platform: iOS
     sources:
-      - path: Sources/BroadcastExtension
+      - path: KirKingDomBroadcast
+        excludes:
+          - "**/*.plist"
+          - "**/*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kirkingdom.app.BroadcastExtension
-        PRODUCT_NAME: BroadcastExtension
-        INFOPLIST_FILE: Config/BroadcastExtension-Info.plist
-        GENERATE_INFOPLIST_FILE: NO
-        TARGETED_DEVICE_FAMILY: "1,2"
-        APPLICATION_EXTENSION_API_ONLY: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.thich1minhf.kirkingdom.broadcast
+        PRODUCT_NAME: KirKingDomBroadcast
+        INFOPLIST_FILE: KirKingDomBroadcast/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KirKingDomBroadcast/KirKingDomBroadcast.entitlements
         SKIP_INSTALL: YES
-        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
-
-schemes:
-  KirKingDom:
-    build:
-      targets:
-        KirKingDom: all
-        BroadcastExtension: all

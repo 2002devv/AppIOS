@@ -1,65 +1,26 @@
-# KirKingDom iOS – Windows-to-GitHub Actions build
+# KirKingDom iOS v7.1
 
-This repository is a minimal XcodeGen project assembled from the two Swift files supplied for KirKingDom. It is intended to be uploaded from Windows and built on a GitHub-hosted macOS runner.
-
-## Repository structure
-
-```text
-.
-├── .github/workflows/ios-ipa.yml
-├── Config/
-│   ├── App-Info.plist
-│   └── BroadcastExtension-Info.plist
-├── Sources/
-│   ├── App/
-│   │   ├── Assets.xcassets/AppIcon.appiconset/
-│   │   ├── ContentView.swift
-│   │   └── KirKingDomApp.swift
-│   └── BroadcastExtension/SampleHandler.swift
-├── project.yml
-└── publish-to-github.ps1
-```
-
-**Important:** `.github/workflows/ios-ipa.yml` is at the repository root. Do not move the `KirKingDom-iOS-Project` folder inside another repository folder before pushing. Initialize Git from this folder itself.
+This repository contains the v7.1 iOS app source, ReplayKit Broadcast Upload Extension, XcodeGen project specification, and GitHub Actions workflow.
 
 ## Build from Windows
 
-1. Install [Git for Windows](https://git-scm.com/install/win), then close and reopen PowerShell.
-2. Create a new, empty repository on GitHub. Do not initialize it with a README, license, or `.gitignore`.
-3. Extract this ZIP. Open PowerShell in the extracted `KirKingDom-iOS-Project` folder.
+1. Create a GitHub repository with a `main` branch.
+2. Install Git for Windows.
+3. Extract this ZIP and open PowerShell in the extracted folder (the folder containing `project.yml`).
 4. Run:
 
-   ```powershell
-   Set-ExecutionPolicy -Scope Process Bypass -Force
-   .\publish-to-github.ps1 -RepositoryUrl "https://github.com/USERNAME/REPOSITORY.git"
-   ```
-
-   Replace the URL with your new repository URL. The script initializes Git in this folder, commits all files, sets the `main` branch, and pushes it to GitHub. GitHub may open a browser for authentication.
-
-5. Open the repository on GitHub and select **Actions**. The `Build KirKingDom IPA` workflow starts after the push. You can also run it manually with **Run workflow**.
-6. When the run is green, open the run and download the `KirKingDom-IPA` artifact. It contains `KirKingDom-unsigned.ipa`.
-
-## Manual PowerShell commands (alternative)
-
-Run these from the extracted project folder after creating an empty GitHub repository:
-
 ```powershell
-git init
-git add --all
-git config user.name "YOUR NAME"
-git config user.email "YOUR EMAIL"
-git commit -m "Initial KirKingDom iOS project"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\publish-v7.1.ps1 -RepositoryUrl "https://github.com/USERNAME/REPOSITORY.git"
 ```
 
-Set `user.name` and `user.email` before `git commit` if they are not already configured globally. Replace the remote URL with the URL of the empty repository you created.
+Replace `USERNAME/REPOSITORY` with your GitHub repository. The script clones that repository, replaces its tracked project files with this v7.1 source, commits, and pushes to the selected branch. It reuses your global Git identity or asks for one if missing.
 
-## Signing and installing
+5. Open the repository's Actions tab and inspect the `Build KirKingDom iOS IPA` workflow.
+6. Download the `KirKingDom-iOS-v7.1-IPA` artifact after a successful run. The IPA is unsigned and must be signed with a valid Apple signing setup before installation.
 
-The workflow creates an **unsigned IPA**. It is a build artifact, not yet a ready-to-install signed app. To install it on a physical iPhone, use a compatible signing/sideloading process and valid Apple signing credentials. The app and Broadcast Upload Extension must be signed consistently; the ability to install depends on the provisioning/signing setup.
+## Notes
 
-## Functional limitation
-
-The supplied `SampleHandler.swift` currently receives ReplayKit sample buffers but does not process, encode, or transmit the video. This project creates the app and Broadcast Extension build targets, but does **not** implement the PC receiver or USB/Wi-Fi transport. A successful IPA build therefore does not mean screen streaming to the PC is already functional.
+- The workflow runs on a GitHub-hosted macOS runner; Xcode is not required on the Windows PC.
+- The Broadcast Extension Info.plist contains `CFBundleDisplayName` set to `KirKingDom Screen`. The workflow verifies that the embedded extension retains this key.
+- A successful unsigned build does not by itself verify device installation, signing, or end-to-end PC connectivity.
