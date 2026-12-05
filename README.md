@@ -24,3 +24,7 @@ Replace `USERNAME/REPOSITORY` with your GitHub repository. The script clones tha
 - The workflow runs on a GitHub-hosted macOS runner; Xcode is not required on the Windows PC.
 - The Broadcast Extension Info.plist contains `CFBundleDisplayName` set to `KirKingDom Screen`. The workflow verifies that the embedded extension retains this key.
 - A successful unsigned build does not by itself verify device installation, signing, or end-to-end PC connectivity.
+
+## v7.1 compiler fix
+
+The Swift model property is named `type` (lowercase) in Swift code to avoid conflict with the reserved metatype member `Type`. Its `CodingKeys` mapping remains `type = "Type"`, so the existing keymap JSON format is unchanged. `KeymapPreviewView` now reads `item.type`.

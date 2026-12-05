@@ -47,7 +47,7 @@ struct KeymapPreviewView: View {
                                 .foregroundColor(.black)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
-                                .background(item.Type == "AimShoot"
+                                .background(item.type == "AimShoot"
                                             ? Color(red: 0.969, green: 0.698, blue: 0.110)
                                             : Color.white)
                                 .cornerRadius(10)
@@ -86,9 +86,9 @@ struct KeymapPreviewView: View {
     }
 
     private func shortLabel(for item: KirControlItem) -> String {
-        if item.Type == "Fire" { return "LMB" }
+        if item.type == "Fire" { return "LMB" }
         if !item.Key.isEmpty { return item.Key }
-        return item.Type
+        return item.type
     }
 }
 

@@ -3,7 +3,7 @@ import Foundation
 /// Tương thích trực tiếp với cấu trúc JSON của KirKingDom_BlueStacksUI_v7.1 (Keymaps/freefire_vn.json)
 struct KirControlItem: Codable, Identifiable {
     var id: String = String(UUID().uuidString.prefix(6))
-    var Type: String
+    var type: String
     var Key: String
     var DpadKeys: String?
     /// Tọa độ phần trăm (0.0 - 100.0) theo khung hình viewport
@@ -12,7 +12,7 @@ struct KirControlItem: Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case id = "Id"
-        case Type
+        case type = "Type"
         case Key
         case DpadKeys
         case X
@@ -26,7 +26,7 @@ struct KirControlItem: Codable, Identifiable {
          x: Double,
          y: Double) {
         self.id = id
-        self.Type = type
+        self.type = type
         self.Key = key
         self.DpadKeys = dpadKeys
         self.X = x
@@ -36,7 +36,7 @@ struct KirControlItem: Codable, Identifiable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.id = (try? c.decode(String.self, forKey: .id)) ?? String(UUID().uuidString.prefix(6))
-        self.Type = (try? c.decode(String.self, forKey: .Type)) ?? "Tap"
+        self.type = (try? c.decode(String.self, forKey: .type)) ?? "Tap"
         self.Key = (try? c.decode(String.self, forKey: .Key)) ?? ""
         self.DpadKeys = try? c.decode(String.self, forKey: .DpadKeys)
         self.X = (try? c.decode(Double.self, forKey: .X)) ?? 50.0
